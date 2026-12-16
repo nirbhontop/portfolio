@@ -428,6 +428,7 @@ body.is-playing .mini img { animation-play-state: running; }
 .gb-form button:disabled { opacity: .5; pointer-events: none; }
 .note footer { display: flex; justify-content: space-between; font: 10px var(--mono); color: var(--faint); }
 .gb-more { display: block; margin: 20px auto 0; }
+.gb-more[hidden] { display: none; }
 .gb-empty { color: var(--faint); font: 11px var(--mono); }
 @media (max-width: 820px) { .gb-wrap { grid-template-columns: 1fr; } .gb-form { position: relative; top: 0; } .gb-wall { min-height: 760px; } }
 
