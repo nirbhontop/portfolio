@@ -103,7 +103,7 @@ export class Music {
     this.playing = v;
     document.body.classList.toggle('is-playing', v);
     for (const u of $$('.pl-play use, .lyfs-play use')) u.setAttribute('href', v ? '#i-pause' : '#i-play');
-    document.title = v ? '▶ fall for you - hei, wishuweree' : 'nxisi';
+    document.title = v ? '▶ fall for you - hei, wishuweree' : 'nirbh';
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = v ? 'playing' : 'paused';
   }
 

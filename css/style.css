@@ -223,15 +223,20 @@ body.is-playing .mini img { animation-play-state: running; }
 .geo-hint { transition: opacity .4s; }
 
 /* ---------- discord ---------- */
-.dc { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 110px clamp(20px, 9vw, 130px) 90px; overflow: hidden; }
+.dc { position: relative; height: 230vh; }
+.dc-stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 110px clamp(20px, 9vw, 130px) 90px; overflow: hidden; }
+.dc-art, .dc-info > * { will-change: transform, opacity; }
+.dc-art { transition: none; }
+.dc-art-in { position: absolute; inset: 0; transform: perspective(900px) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform 0.6s var(--ease); }
+.dc-art .ghost { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .dc-bg { position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 70% at 30% 50%, rgb(var(--tint, 70 48 40) / 0.55), transparent 70%), radial-gradient(80% 90% at 70% 80%, rgb(var(--tint, 70 48 40) / 0.25), transparent 70%), #121010; transition: background 1.2s; }
-.dc-head { position: absolute; top: 34px; left: clamp(20px, 9vw, 130px); right: clamp(20px, 9vw, 130px); display: flex; justify-content: space-between; font-size: 13px; }
+.dc-head { position: absolute; z-index: 2; top: 34px; left: clamp(20px, 9vw, 130px); right: clamp(20px, 9vw, 130px); display: flex; justify-content: space-between; font-size: 13px; }
 .dc-head span { display: flex; align-items: center; gap: 8px; }
 .dc-head svg { width: 16px; height: 16px; }
 .dc-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--st); box-shadow: 0 0 10px var(--st); }
 .dc-status em { font-style: normal; color: var(--fg); }
 .dc-main { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 70px); align-items: center; max-width: 1100px; margin: 0 auto; width: 100%; }
-.dc-art { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,.04); box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.7); transform: perspective(900px) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform 0.6s var(--ease); }
+.dc-art { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,.04); box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.7); }
 .dc-art img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.8s; }
 .dc-art img.ok { opacity: 1; }
 .dc-art-empty { position: absolute; inset: 0; display: grid; place-items: center; font: 11px var(--mono); color: var(--faint); }
@@ -301,7 +306,12 @@ body.is-playing .mini img { animation-play-state: running; }
 .wi-bars i { width: clamp(16px, 2.2vw, 34px); height: 100%; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 30%, transparent)); box-shadow: 0 0 40px -6px var(--c); transform-origin: bottom; transform: scaleY(0); will-change: transform; }
 .wi-sub { position: absolute; left: clamp(20px, 6vw, 90px); bottom: 8vh; margin: 0; font-size: 11px; color: var(--dim); }
 
-.work { position: relative; height: 360vh; }
+.work { position: relative; height: 330vh; pointer-events: none; }
+.work .work-stage { pointer-events: auto; }
+/* each project overlaps the next by a screen: when one unpins it slides up like a curtain
+   while the next is already pinned underneath and wiping in, so there's no dead scroll */
+.work + .work { margin-top: -100vh; }
+#w-qsentinel { z-index: 4; } #w-mcpguard { z-index: 3; } #w-wallswitcher { z-index: 2; } #w-provenance { z-index: 1; }
 .work-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-columns: 0.82fr 1.18fr; grid-template-areas: 'copy vis'; column-gap: clamp(30px, 4vw, 80px); align-items: center;
   padding: 0 clamp(150px, 14vw, 220px) 0 clamp(24px, 6vw, 96px); background: var(--bg2); }
 .side-r .work-stage { grid-template-columns: 1.18fr 0.82fr; grid-template-areas: 'vis copy'; }

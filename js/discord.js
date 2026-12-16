@@ -1,4 +1,7 @@
-import { $, $$, ago, fmtTime, getJSON, el, onFrame, watch, clamp } from './util.js';
+import { $, $$, ago, fmtTime, getJSON, el, onFrame, watch, clamp, damp, range, stickyProgress, easeInOut } from './util.js';
+
+const easeOutBack = (t) => { const c = 1.45; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
 export const DISCORD_ID = '1242864721967845387';
 const LABEL = { online: 'online', idle: 'idle', dnd: 'do not disturb', offline: 'offline' };
@@ -43,6 +46,10 @@ export class Discord {
     this.loadServer();
     setInterval(() => this.renderWhen(), 30000);
     onFrame(() => this.tick());
+    this.art = $('.dc-art');
+    this.rows = $$('.dc-info > *');
+    this.rx = this.ry = 0;
+    onFrame((t, dt) => this.visible && this.scrollFx(dt));
     this.tilt();
   }
 
@@ -144,7 +151,10 @@ export class Discord {
     $('.dc-artist').textContent = m ? m.artist.toLowerCase() : 'no music recorded yet';
     $('.dc-k').textContent = m?.live ? `listening now${m.src ? ' on ' + m.src : ''}` : 'last listened to';
     this.renderWhen();
-    const img = $('.dc-art img');
+    const img = $('.dc-art img:not(.ghost)');
+    const key = m ? m.song + '|' + m.artist : '';
+    if (this.shownKey != null && key && key !== this.shownKey) this.switchAnim(img.classList.contains('ok') ? img.src : null);
+    if (key) this.shownKey = key;
     if (m?.art && img.dataset.src !== m.art) {
       img.dataset.src = m.art;
       img.classList.remove('ok');
@@ -215,13 +225,44 @@ export class Discord {
     $('.dc-tl-x').innerHTML = [0, 0.25, 0.5, 0.75].map((f) => `<span>${fmt.format(from + f * 864e5)}</span>`).join('') + '<span>now</span>';
   }
 
-  tilt() {
-    const art = $('.dc-art');
-    this.sec.addEventListener('pointermove', (e) => {
-      const r = art.getBoundingClientRect();
-      art.style.setProperty('--ry', ((e.clientX - (r.left + r.width / 2)) / innerWidth) * 18 + 'deg');
-      art.style.setProperty('--rx', (-(e.clientY - (r.top + r.height / 2)) / innerHeight) * 14 + 'deg');
+  // scroll: the album art drops in from the top, the text follows it down line by line
+  scrollFx(dt) {
+    const p = stickyProgress(this.sec);
+    this.sp = this.sp == null ? p : damp(this.sp, p, 9, dt);
+    const sp = this.sp, vh = innerHeight;
+    this.srx = damp(this.srx || 0, this.rx, 6, dt);
+    this.sry = damp(this.sry || 0, this.ry, 6, dt);
+    const out = easeInOut(range(sp, 0.8, 1));
+    const a = range(sp, 0.0, 0.3), e = a >= 1 ? 1 : easeOutBack(a);
+    this.art.style.transform = `perspective(900px) translate3d(0, ${(1 - e) * -vh * 0.95 + out * vh * 0.12}px, 0) rotate(${(1 - e) * -14}deg) scale(${1 + (1 - e) * 0.25 - out * 0.08}) rotateY(${this.sry}deg) rotateX(${this.srx}deg)`;
+    this.art.style.opacity = Math.min(1, a * 3) * (1 - out);
+    this.rows.forEach((r, i) => {
+      const k = easeOutCubic(range(sp, 0.1 + i * 0.035, 0.32 + i * 0.035));
+      r.style.transform = `translate3d(0, ${(1 - k) * -80 + out * (40 + i * 14)}px, 0)`;
+      r.style.opacity = k * (1 - out);
     });
-    this.sec.addEventListener('pointerleave', () => { art.style.setProperty('--ry', '0deg'); art.style.setProperty('--rx', '0deg'); });
+  }
+
+  tilt() {
+    this.sec.addEventListener('pointermove', (e) => {
+      const r = this.art.getBoundingClientRect();
+      this.ry = ((e.clientX - (r.left + r.width / 2)) / innerWidth) * 18;
+      this.rx = (-(e.clientY - (r.top + r.height / 2)) / innerHeight) * 14;
+    });
+    this.sec.addEventListener('pointerleave', () => { this.rx = this.ry = 0; });
+  }
+
+  // a new song: the old cover falls out the bottom, the new one drops in from the top
+  switchAnim(oldSrc) {
+    const ease = 'cubic-bezier(.22,1,.36,1)';
+    if (oldSrc) {
+      const g = el('img', 'ghost');
+      g.src = oldSrc;
+      g.alt = '';
+      this.art.appendChild(g);
+      g.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(110%) rotate(8deg)', opacity: 0.2 }], { duration: 750, easing: 'cubic-bezier(.55,0,.75,.2)' }).onfinish = () => g.remove();
+    }
+    $('.dc-art img:not(.ghost)').animate([{ transform: 'translateY(-110%) rotate(-8deg)' }, { transform: 'translateY(6%)', offset: 0.75 }, { transform: 'none' }], { duration: 900, easing: ease, delay: 120, fill: 'backwards' });
+    ['.dc-kicker', '.dc-song', '.dc-artist'].forEach((q, i) => $(q).animate([{ transform: 'translateY(-36px)', opacity: 0, filter: 'blur(6px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], { duration: 700, easing: ease, delay: 160 + i * 70, fill: 'backwards' }));
   }
 }

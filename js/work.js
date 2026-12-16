@@ -1,4 +1,4 @@
-import { $, $$, onFrame, watch, stickyProgress, range, lerp, easeOut, easeInOut, sleep, tween } from './util.js';
+import { $, $$, onFrame, watch, stickyProgress, range, lerp, easeOut, easeInOut, sleep, tween, damp } from './util.js';
 
 const hex = (n) => Array.from({ length: n }, () => '0123456789abcdef'[(Math.random() * 16) | 0]).join('');
 const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
@@ -23,6 +23,11 @@ class Work {
   constructor(sec) {
     this.sec = sec;
     this.side = sec.classList.contains('side-r') ? -1 : 1;
+    // the first project wipes in over the intro, the last wipes out to the stack;
+    // the ones in between are revealed by the previous card sliding up, and slide up themselves
+    this.first = !sec.previousElementSibling?.classList.contains('work');
+    this.last = !sec.nextElementSibling?.classList.contains('work');
+    this.o = this.first ? 0 : 0.12;
     this.panel = $('.work-panel', sec);
     this.pat = $('.work-pat', sec);
     this.copy = $('.work-copy', sec);
@@ -38,19 +43,22 @@ class Work {
   }
 
   frame(t, dt) {
-    const p = stickyProgress(this.sec);
+    // smoothed progress: every motion glides at the same pace however the wheel moves
+    const target = stickyProgress(this.sec);
+    this.sp = this.sp == null ? target : damp(this.sp, target, 6, dt);
+    const p = this.sp;
     const k = Math.min(1, dt * 3.5);
     this.smx += (this.mx - this.smx) * k;
     this.smy += (this.my - this.smy) * k;
     const mx = this.smx, my = this.smy, vh = innerHeight, S = this.side;
 
     // colour panel: wipes in diagonally from the bottom-right, leaves the same way
-    const pin = easeInOut(range(p, 0.0, 0.2)), pout = easeInOut(range(p, 0.84, 1));
+    const pin = this.first ? easeInOut(range(p, 0.0, 0.2)) : 1, pout = this.last ? easeInOut(range(p, 0.84, 1)) : 0;
     this.panel.style.clipPath = band(lerp(2.02, -0.02, pin), lerp(2.02, -0.02, pout));
     this.pat.style.setProperty('--px', `${-p * 160}px`);
     this.pat.style.setProperty('--py', `${-p * 90}px`);
 
-    const on = p > 0.1 && p < 0.9;
+    const on = p > 0.1 + this.o && (p < 0.9 || !this.last);
     if (on !== this.on) {
       this.on = on;
       this.sec.classList.toggle('in', on);
@@ -59,16 +67,17 @@ class Work {
     }
 
     // the collage flies in out of depth, layer by layer, then drifts at its own depth
-    const exit = easeInOut(range(p, 0.8, 0.97));
+    const exit = this.last ? easeInOut(range(p, 0.8, 0.97)) : 0;
+    const fade = this.last ? 1 - range(p, 0.9, 0.99) : 1;
     for (const { el, d } of this.layers) {
-      const a = easeOutQuart(range(p, 0.05 + d * 0.035, 0.3 + d * 0.035));
+      const a = easeOutQuart(range(p, 0.05 + this.o + d * 0.035, 0.3 + this.o + d * 0.035));
       const y = (1 - a) * vh * (0.45 + d * 0.12) + (0.5 - p) * 70 * d - exit * vh * (0.55 + d * 0.15) + my * d * -12;
       const x = (1 - a) * S * 140 * d + mx * d * -20;
       const z = (1 - a) * -500 + d * 30;
       const ry = S * -(13 - d * 2.5) + mx * 7 + (1 - a) * S * -18;
       const rx = 7 - my * 5 + (1 - a) * 26 - exit * 16;
       el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${(1 - a) * S * -4}deg)`;
-      el.style.opacity = Math.min(1, a * 1.6) * (1 - range(p, 0.9, 0.99));
+      el.style.opacity = Math.min(1, a * 1.6) * fade;
     }
     if (this.main) this.main.style.setProperty('--glare', `${lerp(-70, 70, p)}%`);
 
@@ -81,7 +90,7 @@ class Work {
     }
 
     this.copy.style.transform = `translate3d(0, ${(0.5 - p) * 60 - exit * vh * 0.25}px, 0)`;
-    this.copy.style.opacity = 1 - range(p, 0.88, 0.98);
+    this.copy.style.opacity = this.last ? 1 - range(p, 0.88, 0.98) : 1;
   }
 
   async type() {

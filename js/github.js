@@ -1,4 +1,6 @@
-import { $, onFrame, watch, stickyProgress, range, easeOut, DPR, getJSON, clamp } from './util.js';
+import { $, onFrame, watch, stickyProgress, range, easeOut, DPR, getJSON, clamp, damp } from './util.js';
+
+const easeOutBack = (t) => { const c = 1.3; return t >= 1 ? 1 : 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
 
 export class GitHub {
   constructor(section, user) {
@@ -13,7 +15,7 @@ export class GitHub {
     new ResizeObserver(() => this.resize()).observe(this.cv);
     this.cv.addEventListener('pointermove', (e) => { const r = this.cv.getBoundingClientRect(); this.mouse = [e.clientX - r.left, e.clientY - r.top]; this.dirty = true; });
     this.cv.addEventListener('pointerleave', () => { this.mouse = null; this.dirty = true; });
-    onFrame(() => this.frame());
+    onFrame((t, dt) => this.frame(dt));
     this.load(user);
   }
 
@@ -44,12 +46,15 @@ export class GitHub {
     this.dirty = true;
   }
 
-  frame() {
+  frame(dt) {
     if (!this.visible || !this.w) return;
-    const p = stickyProgress(this.sec);
-    this.title.style.transform = `translate(${-p * 3}vw, -50%)`;
-    this.title.style.opacity = 1 - range(p, 0.55, 0.95) * 0.75;
-    if (Math.abs(p - this.lastP) < 0.0005 && !this.dirty) return;
+    const target = stickyProgress(this.sec);
+    // glide toward the scroll position instead of jumping with it
+    this.sp = this.sp == null ? target : damp(this.sp, target, 5, dt);
+    const p = this.sp;
+    this.title.style.transform = `translate3d(${-p * 4}vw, -50%, 0)`;
+    this.title.style.opacity = 1 - range(p, 0.6, 0.95) * 0.8;
+    if (Math.abs(p - this.lastP) < 0.0002 && !this.dirty) return;
     this.lastP = p;
     this.dirty = false;
     this.draw(p);
@@ -63,15 +68,16 @@ export class GitHub {
     const cols = this.cols;
     const cw = Math.min((W * 0.62) / (cols + 7), 13);
     const ch = cw * 0.58;
-    const ox = W * 0.6 - ((cols - 7) * cw) / 2 + (0.5 - p) * W * 0.08;
+    const ox = W * 0.6 - ((cols - 7) * cw) / 2 + (0.5 - p) * W * 0.06;
     const oy = H * 0.52 - ((cols + 7) * ch) / 4;
     const maxH = H * 0.13;
-    const rise = range(p, 0.05, 0.6);
+    const rise = range(p, 0.02, 0.55);
     let hit = null;
     const order = [...this.cells].sort((a, b) => a.col + a.row - (b.col + b.row));
     const today = this.cells[this.cells.length - 1];
     for (const cell of order) {
-      const wave = easeOut(clamp(rise * 1.6 - (cell.col / cols) * 0.6));
+      // diagonal wave: each tower starts a little after its neighbour and settles with a soft spring
+      const wave = easeOutBack(clamp(rise * 1.7 - ((cell.col + cell.row * 0.6) / (cols + 4)) * 0.7));
       const hgt = (cell.count ? 2 + Math.pow(cell.count / this.max, 0.7) * maxH : 1.2) * wave;
       const x = ox + (cell.col - cell.row) * cw;
       const y = oy + (cell.col + cell.row) * ch * 0.5;
