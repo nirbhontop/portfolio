@@ -1,12 +1,12 @@
-# Records Discord status + last played music every 5 minutes, even when nobody is on the site.
-# Set the repository variable SITE_URL (Settings > Secrets and variables > Actions > Variables), e.g. https://nxisi.vercel.app
+# Manual trigger for recording Discord status + last played music.
+# For continuous recording while nobody is on the site, point a free pinger
+# (e.g. cron-job.org, every 1-5 min) at:  POST https://nirbh.vercel.app/api/discord
+# A GitHub schedule here would burn private-repo Actions minutes (~8,600/month at */5).
 name: discord-sync
 on:
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -fsS -X POST "${{ vars.SITE_URL }}/api/discord" -o /dev/null
+      - run: curl -fsS -X POST "${{ vars.SITE_URL || 'https://nirbh.vercel.app' }}/api/discord" -o /dev/null
