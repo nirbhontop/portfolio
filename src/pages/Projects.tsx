@@ -4,6 +4,10 @@ import { Github } from '../components/typography/Icons'
 import { SplitText } from '../components/typography/SplitText'
 import { ProjectIndex } from '../components/projects/ProjectIndex'
 import { projects, projectNumber } from '../data/projects'
+import { evidence, flagshipSlugs } from '../data/evidence'
+
+const isFlag = (slug: string) => (flagshipSlugs as readonly string[]).includes(slug)
+const ordered = [...projects.filter((p) => isFlag(p.slug)), ...projects.filter((p) => !isFlag(p.slug))]
 import { useMeta } from '../hooks/useMeta'
 
 export default function Projects() {
@@ -28,8 +32,8 @@ export default function Projects() {
       </section>
 
       <section className="spreads" aria-label="Project spreads">
-        {projects.map((p, i) => (
-          <article key={p.slug} className={`spread ${i % 2 ? 'spread--flip' : ''}`}>
+        {ordered.map((p, i) => (
+          <article key={p.slug} className={`spread ${i % 2 ? 'spread--flip' : ''}${isFlag(p.slug) ? ' spread--flag' : ''}`}>
             <div className="container spread__grid">
               <div className="spread__media" data-clip>
                 <img src={p.previewImage} alt={p.previewAlt} loading="lazy" decoding="async" width={1440} height={900} data-parallax="8" />
@@ -37,11 +41,17 @@ export default function Projects() {
               <div className="spread__text">
                 <span className="spread__num" aria-hidden="true">{projectNumber(p)}</span>
                 <span className="mono">{p.category}</span>
+                {isFlag(p.slug) && <span className="flag-badge">Flagship</span>}
                 <h2 className="spread__title" data-reveal>
                   <Link to={`/projects/${p.slug}`}>{p.title}</Link>
                 </h2>
                 <p className="spread__kicker" data-reveal>{p.kicker}</p>
                 <p data-reveal>{p.summary}</p>
+                {isFlag(p.slug) && (
+                  <ul className="flag__proof" data-stagger>
+                    {evidence[p.slug].proof.slice(0, 3).map((x) => <li key={x.label}><b>{x.value}</b><span>{x.label}</span></li>)}
+                  </ul>
+                )}
                 <ul className="tags" data-stagger>
                   {p.technologies.map((t) => (
                     <li key={t}>{t}</li>

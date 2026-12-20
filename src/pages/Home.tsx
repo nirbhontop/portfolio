@@ -4,7 +4,9 @@ import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { SplitText } from '../components/typography/SplitText'
 import { TechExplorer } from '../components/interactions/TechExplorer'
 import { CopyEmail } from '../components/interactions/CopyEmail'
-import { featuredProjects, projects, projectNumber } from '../data/projects'
+import { projects, projectNumber } from '../data/projects'
+import { evidence, flagshipSlugs } from '../data/evidence'
+import { ProjectIndex } from '../components/projects/ProjectIndex'
 import { identity, exploring } from '../data/site'
 import { useMeta } from '../hooks/useMeta'
 import { gsap, prefersReducedMotion } from '../lib/motion'
@@ -168,45 +170,65 @@ function Intro() {
 }
 
 function Featured() {
+  const flags = flagshipSlugs.map((slug) => projects.find((p) => p.slug === slug)!)
+  const rest = projects.filter((p) => !(flagshipSlugs as readonly string[]).includes(p.slug))
   return (
     <section className="section featured" aria-labelledby="feat-h">
       <div className="container">
         <header className="sec-head">
-          <span className="mono sec-head__idx">02 — Selected work</span>
-          <SplitText as="h2" id="feat-h" className="h-xl" text="Things I've built and taken seriously." emphasis={['seriously']} />
+          <span className="mono sec-head__idx">02 — Flagship work</span>
+          <SplitText as="h2" id="feat-h" className="h-xl" text="Three projects I'd show you first." emphasis={['first']} />
           <p className="sec-head__aside" data-reveal>
-            Four of seven. Security infrastructure, a provenance protocol, and an instrument made of wind.
+            A post-quantum policy proxy, a config scanner up to 12.4× faster than the original, and an instrument made of wind.
           </p>
         </header>
 
-        <div className="feat-grid">
-          {featuredProjects.map((p, i) => (
-            <article key={p.slug} className={`feat feat--${i}`}>
-              <Link to={`/projects/${p.slug}`} className="feat__link">
-                <div className="feat__media" data-clip>
-                  <img src={p.previewImage} alt={p.previewAlt} loading="lazy" decoding="async" width={1440} height={900} />
-                  <span className="feat__view mono">View case study <ArrowUpRight size={14} aria-hidden="true" /></span>
-                </div>
-                <div className="feat__body" data-reveal>
-                  <span className="mono feat__num">{projectNumber(p)}</span>
-                  <h3 className="feat__title">{p.title}</h3>
-                  <p className="feat__sum">{p.summary}</p>
-                  <ul className="tags">
-                    {p.technologies.slice(0, 4).map((t) => (
-                      <li key={t}>{t}</li>
+        <div className="flagships">
+          {flags.map((p, i) => {
+            const ev = evidence[p.slug]
+            return (
+              <article key={p.slug} className={`flag${i % 2 ? ' flag--flip' : ''}`}>
+                <Link to={`/projects/${p.slug}`} className="flag__media" data-clip aria-label={`${p.title} case study`}>
+                  {ev.clip ? (
+                    <video src={ev.clip.src} poster={ev.clip.poster} muted loop playsInline autoPlay preload="none" aria-hidden="true" />
+                  ) : (
+                    <img src={p.previewImage} alt={p.previewAlt} loading="lazy" decoding="async" width={1440} height={900} />
+                  )}
+                  <span className="feat__view mono">Open case study <ArrowUpRight size={14} aria-hidden="true" /></span>
+                </Link>
+                <div className="flag__body">
+                  <div className="flag__top">
+                    <span className="mono">{projectNumber(p)} / {p.category.split(' / ')[0]}</span>
+                    <span className="flag-badge">Flagship</span>
+                  </div>
+                  <h3 className="flag__title" data-reveal><Link to={`/projects/${p.slug}`}>{p.title}</Link></h3>
+                  <p className="flag__kicker" data-reveal>{p.kicker}</p>
+                  <div className="flag__why" data-reveal>
+                    <span className="label">Why it matters</span>
+                    <p>{ev.scenario.title} {ev.scenario.with[0]}</p>
+                  </div>
+                  <ul className="flag__proof" data-stagger>
+                    {ev.proof.slice(0, 3).map((x) => (
+                      <li key={x.label}><b>{x.value}</b><span>{x.label}</span></li>
                     ))}
                   </ul>
+                  <div className="spread__links">
+                    <Link to={`/projects/${p.slug}`} className="btn btn--solid btn--sm">Case study <ArrowRight size={14} aria-hidden="true" /></Link>
+                    {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noreferrer" className="ulink">Live demo <ArrowUpRight size={12} aria-hidden="true" /></a>}
+                  </div>
                 </div>
-              </Link>
-            </article>
-          ))}
+              </article>
+            )
+          })}
         </div>
 
-        <Link to="/projects" className="all-work" data-reveal>
-          <span className="mono">All {projects.length} projects</span>
-          <span className="all-work__big">See the full index</span>
-          <ArrowRight className="all-work__arrow" size={40} aria-hidden="true" />
-        </Link>
+        <div className="more-work">
+          <header className="more-work__head">
+            <span className="mono">Also built</span>
+            <Link to="/projects" className="ulink ulink--arrow mono">All {projects.length} projects <ArrowRight size={12} aria-hidden="true" /></Link>
+          </header>
+          <ProjectIndex items={rest} />
+        </div>
       </div>
     </section>
   )

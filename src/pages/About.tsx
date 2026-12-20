@@ -4,7 +4,8 @@ import { SplitText } from '../components/typography/SplitText'
 import { TechExplorer } from '../components/interactions/TechExplorer'
 import { ProjectIndex } from '../components/projects/ProjectIndex'
 import { identity, exploring } from '../data/site'
-import { featuredProjects } from '../data/projects'
+import { projects } from '../data/projects'
+import { flagshipSlugs } from '../data/evidence'
 import { useMeta } from '../hooks/useMeta'
 
 const approach = [
@@ -123,7 +124,7 @@ export default function About() {
           <span className="mono sec-head__idx">06 — Selected work</span>
           <SplitText as="h2" id="sel-h" className="h-xl" text="A few things I've made." emphasis={['made']} />
         </header>
-        <ProjectIndex items={featuredProjects} />
+        <ProjectIndex items={projects.filter((p) => (flagshipSlugs as readonly string[]).includes(p.slug))} />
         <Link to="/projects" className="ulink ulink--arrow about-more" data-reveal>
           All projects <ArrowRight size={14} aria-hidden="true" />
         </Link>

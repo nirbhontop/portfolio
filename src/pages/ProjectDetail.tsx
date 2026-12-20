@@ -3,7 +3,11 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Github } from '../components/typography/Icons'
 import { SplitText } from '../components/typography/SplitText'
 import { FlowDiagram } from '../components/projects/FlowDiagram'
+import { Terminal } from '../components/projects/evidence/Terminal'
+import { Clip } from '../components/projects/evidence/Clip'
+import { EvidenceDiagram } from '../components/projects/evidence/Diagrams'
 import { getProject, projects, projectNumber } from '../data/projects'
+import { evidence, flagshipSlugs } from '../data/evidence'
 import { useMeta } from '../hooks/useMeta'
 import NotFound from './NotFound'
 
@@ -13,6 +17,22 @@ export default function ProjectDetail() {
   useMeta(p?.title ?? 'Not found', p?.summary)
   if (!p) return <NotFound />
 
+  const ev = evidence[p.slug]
+  const flagship = (flagshipSlugs as readonly string[]).includes(p.slug)
+  const order = [
+    'Overview',
+    ev && 'Why it matters',
+    'The problem',
+    'How it works',
+    ev?.diagram && 'Try it',
+    ev?.terminal && 'In the terminal',
+    'Architecture',
+    p.snippet && 'In detail',
+    'Verified features',
+    'Engineering decisions',
+    p.tradeoffs.length > 0 && 'Limits & trade-offs',
+  ].filter(Boolean) as string[]
+  const idx = (label: string) => `${String(order.indexOf(label) + 1).padStart(2, '0')} / ${label}`
   const i = projects.indexOf(p)
   const prev = projects[(i - 1 + projects.length) % projects.length]
   const next = projects[(i + 1) % projects.length]
@@ -28,6 +48,7 @@ export default function ProjectDetail() {
       <header className="case-hero container" data-hero>
         <nav className="crumbs mono" aria-label="Breadcrumb" data-reveal>
           <Link to="/projects" className="ulink">Projects</Link> <span aria-hidden="true">/</span> <span>{projectNumber(p)}</span>
+          {flagship && <span className="flag-badge">Flagship</span>}
         </nav>
         <div className="case-hero__row">
           <span className="case-hero__num" aria-hidden="true">{projectNumber(p)}</span>
@@ -66,13 +87,55 @@ export default function ProjectDetail() {
         </figcaption>
       </figure>
 
+      {ev && (
+        <section className="proof container" aria-label="Key numbers">
+          <ul data-stagger>
+            {ev.proof.map((x) => (
+              <li key={x.label}>
+                <b>{x.value}</b>
+                <span>{x.label}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mono proof__src">Source: the project's README</p>
+        </section>
+      )}
+
       <section className="case-sec container case-overview">
-        <span className="mono case-sec__idx">01 / Overview</span>
+        <span className="mono case-sec__idx">{idx('Overview')}</span>
         <p className="case-overview__text" data-reveal>{p.description}</p>
       </section>
 
+      {ev && (
+        <section className="case-sec scenario-sec">
+          <div className="container case-split">
+            <span className="mono case-sec__idx">{idx('Why it matters')}</span>
+            <div>
+              <h2 className="h-lg" data-reveal>{ev.scenario.title}</h2>
+              <p className="scenario__setup" data-reveal>{ev.scenario.setup}</p>
+              <div className="scenario" data-stagger>
+                <div className="scenario__col scenario__col--without">
+                  <span className="label">Without {p.title}</span>
+                  <ul>{ev.scenario.without.map((x) => <li key={x}>{x}</li>)}</ul>
+                </div>
+                <div className="scenario__col scenario__col--with">
+                  <span className="label">With {p.title}</span>
+                  <ul>{ev.scenario.with.map((x) => <li key={x}>{x}</li>)}</ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {ev?.clip && (
+        <section className="case-sec container">
+          <Clip {...ev.clip} />
+        </section>
+      )}
+
       <section className="case-sec container case-split">
-        <span className="mono case-sec__idx">02 / The problem</span>
+        <span className="mono case-sec__idx">{idx('The problem')}</span>
         <div>
           <h2 className="h-lg" data-reveal>{p.problem.heading}</h2>
           {p.problem.body.map((b) => <p key={b} data-reveal>{b}</p>)}
@@ -80,20 +143,34 @@ export default function ProjectDetail() {
       </section>
 
       <section className="case-sec container case-split">
-        <span className="mono case-sec__idx">03 / How it works</span>
+        <span className="mono case-sec__idx">{idx('How it works')}</span>
         <div>
           <h2 className="h-lg" data-reveal>{p.howItWorks.heading}</h2>
           {p.howItWorks.body.map((b) => <p key={b} data-reveal>{b}</p>)}
         </div>
       </section>
 
+      {ev?.diagram && (
+        <section className="case-sec container">
+          <span className="mono case-sec__idx dg__idx">{idx('Try it')}</span>
+          <EvidenceDiagram kind={ev.diagram} />
+        </section>
+      )}
+
       <section className="case-sec container">
         <FlowDiagram title={p.flow.title} steps={p.flow.steps} />
       </section>
 
+      {ev?.terminal && (
+        <section className="case-sec container case-split">
+          <span className="mono case-sec__idx">{idx('In the terminal')}</span>
+          <Terminal {...ev.terminal} />
+        </section>
+      )}
+
       <section className="case-sec case-arch">
         <div className="container case-split">
-          <span className="mono case-sec__idx">04 / Architecture</span>
+          <span className="mono case-sec__idx">{idx('Architecture')}</span>
           <div>
             <h2 className="h-lg" data-reveal>Inside the repository</h2>
             <dl className="modules" data-stagger>
@@ -110,7 +187,7 @@ export default function ProjectDetail() {
 
       {p.snippet && (
         <section className="case-sec container case-split">
-          <span className="mono case-sec__idx">05 / In detail</span>
+          <span className="mono case-sec__idx">{idx('In detail')}</span>
           <figure className="code" data-reveal>
             <figcaption className="mono">{p.snippet.label}</figcaption>
             <pre><code>{p.snippet.code}</code></pre>
@@ -119,14 +196,14 @@ export default function ProjectDetail() {
       )}
 
       <section className="case-sec container case-split">
-        <span className="mono case-sec__idx">{p.snippet ? '06' : '05'} / Verified features</span>
+        <span className="mono case-sec__idx">{idx('Verified features')}</span>
         <ul className="checks" data-stagger>
           {p.verifiedFeatures.map((f) => <li key={f}>{f}</li>)}
         </ul>
       </section>
 
       <section className="case-sec container">
-        <span className="mono case-sec__idx">Engineering decisions</span>
+        <span className="mono case-sec__idx">{idx('Engineering decisions')}</span>
         <ol className="decisions" data-stagger>
           {p.decisions.map((d, k) => (
             <li key={d.title}>
@@ -140,7 +217,7 @@ export default function ProjectDetail() {
 
       {p.tradeoffs.length > 0 && (
         <section className="case-sec container case-split">
-          <span className="mono case-sec__idx">Limits & trade-offs</span>
+          <span className="mono case-sec__idx">{idx('Limits & trade-offs')}</span>
           <ul className="tradeoffs" data-stagger>
             {p.tradeoffs.map((t) => <li key={t}>{t}</li>)}
           </ul>
