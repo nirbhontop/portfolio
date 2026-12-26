@@ -271,6 +271,8 @@ Any static host works. The Vercel project is already wired to the repo — see H
   `main`. Pushing to `main` deploys automatically. The project uses the static **Other**
   preset (no framework, no build step, no install step, output from the repo root) and the
   repo has no `vercel.json` or `package.json`.
+- **Working copy:** `E:\projects\coding\nirbh-portfolio` is the git clone of
+  `https://github.com/nirbhontop/portfolio` (`origin`), tracking `main`.
 - **Domains:** `www.coolkta.me` (primary), `coolkta.me` → `www.coolkta.me` (308),
   `nirbh.vercel.app`, and the `portfolio-*.vercel.app` project URLs. All production aliases
   point at the latest `main` deployment.
@@ -281,12 +283,14 @@ Any static host works. The Vercel project is already wired to the repo — see H
 ## QA
 
 Scripts live in `E:\projects\coding\_qa\` (Playwright + local Chrome, Python for link
-checks); artifacts in `_qa\portfolio_out\`. Last run: **2026-12-26**, against
-`http://127.0.0.1:4180/`.
+checks); local artifacts in `_qa\portfolio_out\`, live artifacts in `_qa\live_out\`. Last
+runs: **2026-12-26**, against `http://127.0.0.1:4180/` and the production deployment
+`https://www.coolkta.me/`.
 
 | Script | Result |
 | --- | --- |
-| `portfolio-qa.mjs` | **183/183** — desktop 1440×900, mobile 390×844 touch, 320×700 touch, reduced motion, source hygiene |
+| `portfolio-qa.mjs` (local) | **183/183** in 92.7 s — desktop 1440×900, mobile 390×844 touch, 320×700 touch, reduced motion, source hygiene |
+| `portfolio-qa.mjs` (live) | **183/183** in 93.6 s against `https://www.coolkta.me/` (Vercel production, commit `7530b69`), same passes |
 | `portfolio-widths.mjs` | **29/29** widths clean (320 → 2560 px) + **14/14** short checks (6 short-viewport hero checks + 8 mobile menu checks down to 320×480) |
 | `portfolio-links.py` | **17/17** external URLs reachable (all 200), 0 PDF links, 1 unique mailto, 6 hash targets |
 
@@ -345,7 +349,9 @@ Screenshots/reports in `_qa\portfolio_out\`: `desktop_top.png`, `desktop_scatter
 `mobile_bottom.png`, `mobile_contact_copied.png`, `mobile_menu.png`,
 `mobile_studies_after_menu.png`, `320_top.png`, `320_bottom.png`, `320_menu.png`,
 `sora_live_5s.png`; reports `qa-report.json`, `widths-report.json`, `qa-run.log`,
-`widths-run.log`, `links-run.log`. `_qa\preview.mjs` is a quick screenshot helper.
+`widths-run.log`, `links-run.log`. The production pass (`QA_BASE=https://www.coolkta.me/`,
+`QA_OUT=_qa\live_out`) writes the same screenshots, `qa-report.json` and `qa-run.log` into
+`_qa\live_out\`. `_qa\preview.mjs` is a quick screenshot helper.
 
 ## Notes / limits
 
