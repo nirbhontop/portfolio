@@ -1,23 +1,436 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nirbhaya Shiwakoti — nirbh.</title>
-    <meta name="description" content="Nirbhaya Shiwakoti (nirbh) — developer building security tooling, protocols and carefully made interfaces." />
-    <meta name="theme-color" content="#F7F6F2" />
-    <meta name="author" content="Nirbhaya Shiwakoti" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="nirbh." />
-    <meta property="og:title" content="Nirbhaya Shiwakoti — nirbh." />
-    <meta property="og:description" content="Writing code that machines understand and humans love." />
-    <meta property="og:image" content="/og.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <noscript>This site needs JavaScript. Projects live at https://github.com/nirbhontop</noscript>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nirbhaya Shiwakoti — Illuscence Labs</title>
+  <meta name="description" content="Nirbhaya Shiwakoti builds Illuscence Labs — open-source security that makes AI agent traffic visible. Selected work, case studies and contact.">
+  <meta name="author" content="Nirbhaya Shiwakoti">
+  <meta name="theme-color" content="#050812">
+  <meta property="og:title" content="Nirbhaya Shiwakoti — Illuscence Labs">
+  <meta property="og:description" content="I'm Nirbhaya Shiwakoti — I build Illuscence Labs, open-source security that makes AI agent traffic visible.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===================================================== SUNSET → NIGHT → DAWN SKY -->
+  <div class="sky" aria-hidden="true" data-sky>
+    <div class="sky__sunset"></div>
+    <div class="sky__night"></div>
+    <div class="sky__dawn"></div>
+    <div class="sky__haze sky__haze--a"></div>
+    <div class="sky__haze sky__haze--b"></div>
+    <div class="sky__stars"></div>
+    <div class="sky__moon"></div>
+    <div class="sky__sun sky__sun--set"></div>
+    <div class="sky__sun sky__sun--rise"></div>
+    <div class="sky__grain"></div>
+  </div>
+
+  <!-- ===================================================== HEADER -->
+  <header class="site-head" data-head>
+    <div class="site-head__inner">
+      <a class="brand" href="#top" aria-label="Nirbhaya Shiwakoti — back to top">nirbh<span aria-hidden="true">.</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#work" data-nav>Work</a>
+        <a href="#studies" data-nav>Studies</a>
+        <a href="#about" data-nav>About</a>
+        <a href="#contact" data-nav>Contact</a>
+      </nav>
+      <div class="site-head__actions">
+        <a class="head-cta" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" data-menu-open aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================================================== HERO -->
+    <section class="hero" data-field-hero aria-labelledby="hero-title">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <canvas class="hero__field" data-field aria-hidden="true"></canvas>
+
+      <div class="hero__inner">
+        <div class="hero__intro">
+          <p class="hero__eyebrow">Illuscence Labs <span aria-hidden="true">·</span> Kathmandu, Nepal</p>
+          <h1 class="hero__title" id="hero-title">I'm Nirbhaya Shiwakoti — I build <em>Illuscence Labs</em>, open-source security that makes AI agent traffic visible.</h1>
+          <a class="btn-hero" href="#work">Selected work <span class="arr" aria-hidden="true">↓</span></a>
+        </div>
+
+        <div class="hero__mega" aria-hidden="true">
+          <span>N</span><span>I</span><span>R</span><span>B</span><span>H</span><span>A</span><span>Y</span><span>A</span>
+        </div>
+      </div>
+
+      <div class="hero__bottom">
+        <div class="wrap hero__bottom-inner">
+          <div class="hero__cap">
+            <span>Fig. 01 — Signal bloom</span>
+            <span class="hero__hint hero__hint--fine">Move to scatter <span aria-hidden="true">·</span> Click to burst</span>
+            <span class="hero__hint hero__hint--coarse">Drag to scatter <span aria-hidden="true">·</span> Tap to burst</span>
+          </div>
+          <dl class="hero__meta">
+            <div><dt>Location</dt><dd>Kathmandu, Nepal</dd></div>
+            <div><dt>Sky clock</dt><dd><time data-sky-clock>18:20</time> NPT <span class="dim">UTC+05:45</span></dd></div>
+            <div><dt>Availability</dt><dd><span class="dot" aria-hidden="true"></span>Open to collaborations</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== WORK -->
+    <section class="work section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <div class="sec-head__main">
+            <p class="sec-kicker"><span aria-hidden="true">01</span> Index</p>
+            <h2 class="sec-title" id="work-title">Selected <em>work</em></h2>
+          </div>
+          <p class="sec-meta">Seven projects <span aria-hidden="true">·</span> 2026</p>
+        </header>
+
+        <div class="work__body" data-work>
+          <ol class="projects" aria-label="Projects">
+            <li class="project" data-project="illuscence" data-index="01">
+              <div class="project__aside">
+                <span class="project__index" aria-hidden="true">01</span>
+                <span class="project__year">2026</span>
+                <span class="project__role">Independent security lab</span>
+              </div>
+              <div class="project__main">
+                <h3 class="project__title">Illuscence Labs</h3>
+                <p class="project__hook">Open-source security that makes AI agent traffic visible.</p>
+                <div class="project__links">
+                  <a class="tlink" href="https://illuscence-labs.vercel.app" target="_blank" rel="noopener noreferrer">Visit lab <span aria-hidden="true">↗</span></a>
+                  <a class="tlink" href="https://github.com/nirbhontop/illuscence-labs" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <figure class="project__thumb"><img src="assets/shots/illuscence.webp" width="1200" height="750" alt="Illuscence Labs homepage with the headline “Making agent traffic visible.”" loading="lazy" decoding="async"></figure>
+            </li>
+
+            <li class="project" data-project="qsentinel" data-index="02">
+              <div class="project__aside">
+                <span class="project__index" aria-hidden="true">02</span>
+                <span class="project__year">2026</span>
+                <span class="project__role">Policy gate · Rust</span>
+              </div>
+              <div class="project__main">
+                <h3 class="project__title">q-sentinel</h3>
+                <p class="project__hook">A fail-closed gate for MCP traffic — no valid proof, no passage.</p>
+                <div class="project__links">
+                  <a class="tlink" href="https://q-sentinel-mcp.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                  <a class="tlink" href="https://github.com/nirbhontop/q-sentinel" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <figure class="project__thumb"><img src="assets/shots/q-sentinel.webp" width="1200" height="750" alt="q-sentinel homepage with its headline and a green gate object." loading="lazy" decoding="async"></figure>
+            </li>
+
+            <li class="project" data-project="canary" data-index="03">
+              <div class="project__aside">
+                <span class="project__index" aria-hidden="true">03</span>
+                <span class="project__year">2026</span>
+                <span class="project__role">Decoy server · Rust</span>
+              </div>
+              <div class="project__main">
+                <h3 class="project__title">mcp-canary</h3>
+                <p class="project__hook">Plant a fake secret; know the moment it leaks.</p>
+                <div class="project__links">
+                  <a class="tlink" href="https://mcp-canary.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                  <a class="tlink" href="https://github.com/nirbhontop/mcp-canary" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <figure class="project__thumb"><img src="assets/shots/mcp-canary.webp" width="1200" height="750" alt="mcp-canary homepage with amber accents and a canary decoy object." loading="lazy" decoding="async"></figure>
+            </li>
+
+            <li class="project" data-project="provenance" data-index="04">
+              <div class="project__aside">
+                <span class="project__index" aria-hidden="true">04</span>
+                <span class="project__year">2026</span>
+                <span class="project__role">Lineage protocol · Rust + TS</span>
+              </div>
+              <div class="project__main">
+                <h3 class="project__title">MCP Provenance Protocol</h3>
+                <p class="project__hook">Prove how an answer was put together.</p>
+                <div class="project__links">
+                  <a class="tlink" href="https://mcp-provenance-protocol.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                  <a class="tlink" href="https://github.com/nirbhontop/mcp-provenance-protocol" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <figure class="project__thumb"><img src="assets/shots/mcp-provenance-protocol.webp" width="1200" height="750" alt="MCP Provenance Protocol homepage: “Show your work. Let anyone check it.”" loading="lazy" decoding="async"></figure>
+            </li>
+
+            <li class="project" data-project="guard" data-index="05">
+              <div class="project__aside">
+                <span class="project__index" aria-hidden="true">05</span>
+                <span class="project__year">2026</span>
+                <span class="project__role">Static auditor · Rust</span>
+              </div>
+              <div class="project__main">
+                <h3 class="project__title">mcp-guard</h3>
+                <p class="project__hook">Fourteen rules against MCP misconfiguration — no agent required.</p>
+                <div class="project__links">
+                  <a class="tlink" href="https://mcp-guard-one.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                  <a class="tlink" href="https://github.com/nirbhontop/mcp-guard" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <figure class="project__thumb"><img src="assets/shots/mcp-guard.webp" width="1200" height="750" alt="mcp-guard homepage with coral accents and a lens object." loading="lazy" decoding="async"></figure>
+            </li>
+
+            <li class="project" data-project="sora" data-index="06">
+              <div class="project__aside">
+                <span class="project__index" aria-hidden="true">06</span>
+                <span class="project__year">2026</span>
+                <span class="project__role">Wind harp · Web Audio</span>
+              </div>
+              <div class="project__main">
+                <h3 class="project__title">Sora</h3>
+                <p class="project__hook">A wind harp you play in the browser.</p>
+                <div class="project__links">
+                  <a class="tlink" href="https://sora-harp.vercel.app" target="_blank" rel="noopener noreferrer">Play Sora <span aria-hidden="true">↗</span></a>
+                  <a class="tlink" href="https://github.com/nirbhontop/sora" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <figure class="project__thumb"><img src="assets/shots/sora.webp" width="1200" height="750" alt="Sora wind harp homepage: “Music the wind writes.”" loading="lazy" decoding="async"></figure>
+            </li>
+
+            <li class="project" data-project="cipherlab" data-index="07">
+              <div class="project__aside">
+                <span class="project__index" aria-hidden="true">07</span>
+                <span class="project__year">2026</span>
+                <span class="project__role">Cipher workbench · JS</span>
+              </div>
+              <div class="project__main">
+                <h3 class="project__title">Cipher Lab</h3>
+                <p class="project__hook">Sixty-five encodings, ciphers and hashes — in the browser tab.</p>
+                <div class="project__links">
+                  <a class="tlink" href="https://cipherlab-ebon.vercel.app" target="_blank" rel="noopener noreferrer">Open Cipher Lab <span aria-hidden="true">↗</span></a>
+                  <a class="tlink" href="https://github.com/nirbhontop/cipherlab" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <figure class="project__thumb"><img src="assets/shots/cipherlab.webp" width="1200" height="750" alt="Cipher Lab workbench with input and output panes and an algorithm sidebar." loading="lazy" decoding="async"></figure>
+            </li>
+          </ol>
+
+          <aside class="work__preview" aria-hidden="true">
+            <figure class="preview" data-liquid>
+              <div class="preview__frame">
+                <img class="preview__img is-active" data-preview-img="illuscence" src="assets/shots/illuscence.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
+                <img class="preview__img" data-preview-img="qsentinel" src="assets/shots/q-sentinel.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
+                <img class="preview__img" data-preview-img="canary" src="assets/shots/mcp-canary.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
+                <img class="preview__img" data-preview-img="provenance" src="assets/shots/mcp-provenance-protocol.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
+                <img class="preview__img" data-preview-img="guard" src="assets/shots/mcp-guard.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
+                <img class="preview__img" data-preview-img="sora" src="assets/shots/sora.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
+                <img class="preview__img" data-preview-img="cipherlab" src="assets/shots/cipherlab.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="preview__cap">
+                <span data-preview-count>01 / 07</span>
+                <span data-preview-name>Illuscence Labs</span>
+              </figcaption>
+            </figure>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== CASE STUDIES -->
+    <section class="studies section" id="studies" aria-labelledby="studies-title">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <div class="sec-head__main">
+            <p class="sec-kicker"><span aria-hidden="true">02</span> Deep dives</p>
+            <h2 class="sec-title" id="studies-title">Case <em>studies</em></h2>
+          </div>
+          <p class="sec-meta">One build <span aria-hidden="true">·</span> Problem / Approach / Outcome</p>
+        </header>
+
+        <article class="case" data-case="qsentinel" aria-labelledby="case-qsentinel-title">
+          <header class="case__head" data-reveal>
+            <div class="case__meta">
+              <span>Case 01</span>
+              <span>2026</span>
+              <span>Lab · Policy gate</span>
+            </div>
+            <div>
+              <h3 class="case__title" id="case-qsentinel-title">q-sentinel</h3>
+              <p class="case__sub">A fail-closed gate for MCP traffic.</p>
+            </div>
+          </header>
+
+          <figure class="case__visual" data-reveal>
+            <img src="assets/shots/q-sentinel.webp" width="1200" height="750" alt="q-sentinel homepage with the headline “The fail-closed door for MCP.” and a green gate object." loading="lazy" decoding="async">
+          </figure>
+
+          <div class="case__steps">
+            <div class="step" data-reveal>
+              <div class="step__copy">
+                <h4 class="step__label"><span aria-hidden="true">01</span> Problem</h4>
+                <p>AI agents reach into MCP servers with real permissions, through a channel that is hard to see and easy to trust blindly. A call can look valid with no proof of who signed it, which tools it may use, or whether it is being replayed.</p>
+              </div>
+              <div class="step__tech" data-liquid>
+                <p class="tech__title">What a request should prove</p>
+                <ul class="tech__list">
+                  <li><span aria-hidden="true">01</span>Who signed it</li>
+                  <li><span aria-hidden="true">02</span>Which tools it may call</li>
+                  <li><span aria-hidden="true">03</span>That it is fresh, not replayed</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step step--flip" data-reveal>
+              <div class="step__copy">
+                <h4 class="step__label"><span aria-hidden="true">02</span> Approach</h4>
+                <p>q-sentinel sits between agent and server as a local proxy. Every JSON-RPC request has to carry a valid signature, a policy tool grant and a fresh nonce; TLS downgrade attempts are refused, and anything unproven fails closed.</p>
+              </div>
+              <div class="step__tech" data-liquid>
+                <p class="tech__title">Request path</p>
+                <ol class="flow">
+                  <li>Agent</li>
+                  <li class="flow__gate">q-sentinel — verify signature, grant, nonce</li>
+                  <li>MCP server</li>
+                </ol>
+                <p class="tech__note">MCP JSON-RPC over HTTP. Anything unproven is refused.</p>
+              </div>
+            </div>
+
+            <div class="step" data-reveal>
+              <div class="step__copy">
+                <h4 class="step__label"><span aria-hidden="true">03</span> Outcome</h4>
+                <p>Shipped as v0.5.0 under MIT, with 167 tests. It guards the MCP JSON-RPC path rather than the whole host, and v0.5.0 has not had an independent security audit yet — those limits are stated on the site.</p>
+              </div>
+              <div class="step__tech" data-liquid>
+                <dl class="figures">
+                  <div><dt>Tests</dt><dd>167</dd></div>
+                  <div><dt>ML-DSA verify</dt><dd>46 µs</dd></div>
+                  <div><dt>Release</dt><dd>v0.5.0</dd></div>
+                  <div><dt>Licence</dt><dd>MIT</dd></div>
+                </dl>
+                <p class="tech__note">46 µs ML-DSA verification measured on Linux CI. Rust.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================== ABOUT -->
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <div class="sec-head__main">
+            <p class="sec-kicker"><span aria-hidden="true">03</span> Profile</p>
+            <h2 class="sec-title" id="about-title">About</h2>
+          </div>
+          <p class="sec-meta">Builder in Kathmandu</p>
+        </header>
+
+        <div class="about__body">
+          <div class="about__bio" data-reveal>
+            <p class="about__lead" data-follow-text>I'm Nirbhaya Shiwakoti — a builder in Kathmandu, writing code that machines understand and <em>humans love</em>.</p>
+            <p>Right now that mostly means <a href="https://illuscence-labs.vercel.app" target="_blank" rel="noopener noreferrer">Illuscence Labs</a>: four open-source tools and four research papers for MCP and AI agent traffic. Off the clock I build smaller things for the browser — Sora and Cipher Lab.</p>
+            <div class="about__links">
+              <a class="tlink" href="https://github.com/nirbhontop" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="tlink" href="https://discord.com/users/1242864721967845387" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span></a>
+              <a class="tlink" href="https://illuscence-labs.vercel.app/#papers" target="_blank" rel="noopener noreferrer">Papers <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <ol class="record" aria-label="Record">
+            <li class="record__item record__item--now" data-reveal>
+              <p class="record__when"><span class="dot" aria-hidden="true"></span>Now</p>
+              <div class="record__what">
+                <h3 class="record__title">Illuscence Labs</h3>
+                <p>Building an independent security lab — four open-source tools and four research papers for MCP and AI agent traffic.</p>
+              </div>
+            </li>
+            <li class="record__item" data-reveal>
+              <p class="record__when">Tools</p>
+              <div class="record__what">
+                <p>q-sentinel v0.5.0 · mcp-canary v0.3.0 · MCP Provenance Protocol v0.1.0 · mcp-guard v2.0.0</p>
+              </div>
+            </li>
+            <li class="record__item" data-reveal>
+              <p class="record__when">Off the clock</p>
+              <div class="record__what">
+                <p>Sora — a wind harp you play in the browser · Cipher Lab — 65 algorithms, client-side</p>
+              </div>
+            </li>
+            <li class="record__item" data-reveal>
+              <p class="record__when">Stack</p>
+              <div class="record__what">
+                <p>Rust · TypeScript · C/C++ · Python · Lua · React · Node.js</p>
+              </div>
+            </li>
+            <li class="record__item" data-reveal>
+              <p class="record__when">Base</p>
+              <div class="record__what">
+                <p>Kathmandu, Nepal — UTC+05:45</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================== CONTACT / FOOTER -->
+  <footer class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact__inner">
+      <div class="contact__head" data-reveal>
+        <p class="sec-kicker sec-kicker--dark"><span aria-hidden="true">04</span> Contact</p>
+        <p class="contact__meta">Kathmandu, Nepal <span aria-hidden="true">·</span> <span class="sky-phase" data-sky-phase>Dawn</span> <span aria-hidden="true">·</span> <time data-sky-clock>05:50</time> NPT</p>
+      </div>
+
+      <div class="contact__body" data-reveal>
+        <h2 class="contact__title" id="contact-title" data-follow-text>Have a project, a question, or just want to <em>say hello?</em></h2>
+        <div class="contact__mailrow">
+          <a class="contact__mail" href="mailto:nirbhontop@gmail.com">nirbhontop@gmail.com</a>
+          <button class="copy-btn" type="button" data-copy-email data-copy-label>Copy</button>
+        </div>
+        <p class="copy-status" role="status" aria-live="polite" data-copy-status></p>
+
+        <nav class="contact__social" aria-label="Elsewhere">
+          <a class="tlink" href="https://github.com/nirbhontop" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="tlink" href="https://discord.com/users/1242864721967845387" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span></a>
+          <a class="tlink" href="https://illuscence-labs.vercel.app" target="_blank" rel="noopener noreferrer">Illuscence Labs <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+
+      <div class="contact__bar">
+        <p>© 2026 Nirbhaya Shiwakoti</p>
+        <p>No framework, no analytics.</p>
+        <a class="tlink contact__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================== MOBILE MENU -->
+  <div class="menu" id="menu" data-menu role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+    <div class="menu__glow" aria-hidden="true"></div>
+    <div class="menu__inner">
+      <div class="menu__top">
+        <span class="brand brand--dark">nirbh<span aria-hidden="true">.</span></span>
+        <button class="menu__close" type="button" data-menu-close>Close</button>
+      </div>
+      <nav class="menu__nav" aria-label="Menu">
+        <a href="#work" data-menu-link><span class="menu__num" aria-hidden="true">01</span>Work</a>
+        <a href="#studies" data-menu-link><span class="menu__num" aria-hidden="true">02</span>Studies</a>
+        <a href="#about" data-menu-link><span class="menu__num" aria-hidden="true">03</span>About</a>
+        <a href="#contact" data-menu-link><span class="menu__num" aria-hidden="true">04</span>Contact</a>
+      </nav>
+      <div class="menu__foot">
+        <a href="mailto:nirbhontop@gmail.com" data-menu-link>nirbhontop@gmail.com</a>
+        <p>Kathmandu <span aria-hidden="true">·</span> <time data-sky-clock>18:20</time> NPT</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
 </html>
