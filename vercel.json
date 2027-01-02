@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    { "source": "/lab", "destination": "https://illuscence-labs.vercel.app/", "permanent": false },
+    { "source": "/q", "destination": "https://q-sentinel-mcp.vercel.app/", "permanent": false },
+    { "source": "/canary", "destination": "https://mcp-canary.vercel.app/", "permanent": false },
+    { "source": "/guard", "destination": "https://mcp-guard-one.vercel.app/", "permanent": false },
+    { "source": "/mpp", "destination": "https://mcp-provenance-protocol.vercel.app/", "permanent": false }
+  ]
+}
